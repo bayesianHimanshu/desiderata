@@ -1,0 +1,30 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "desiderata"
+requires-python = ">=3.10"
+dynamic = ["version"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "maturin"]
+
+[tool.maturin]
+manifest-path = "crates/desiderata-py/Cargo.toml"
+python-source = "python"
+module-name = "desiderata._core"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "Cargo.toml" },
+  { file = "Cargo.lock" },
+  { file = "crates/**/*.toml" },
+  { file = "crates/**/*.rs" },
+]
